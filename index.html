@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bihar Travel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Youraj Travel</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#places">Places</a>
+            <a href="#packages">Packages</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>“Explore the Magic of BIHAR – Adventure, Culture & Sun Await!”</h1>
+            <div class="btn-group">
+                <button>Book Tour</button>
+                <button>Tickets</button>
+                <button>Travel Info</button>
+                <button>Local Food</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Places Section -->
+<section class="places" id="places">
+    <h2>Discover breathtaking landscapes and culture in Bihar</h2>
+    <div class="cards">
+        <div class="card" data-title="Kaimur Mountains" data-img="home9.png" data-desc="The Kaimur Mountains are rich in wildlife and scenic views. Perfect for trekking and photography.">
+            <img src="home9.png" alt="">
+            <h3>Kaimur Mountains</h3>
+        </div>
+        <div class="card" data-title="Ser Shah Makbara" data-img="home5.png" data-desc="Ser Shah Makbara is an architectural marvel and historical site in Bihar.">
+            <img src="home5.png" alt="">
+            <h3>Ser Shah Makbara</h3>
+        </div>
+        <div class="card" data-title="Bodhha Temple" data-img="home3.png" data-desc="Bodhha Temple is a spiritual center with amazing architecture and history.">
+            <img src="home3.png" alt="">
+            <h3>Bodhha Temple</h3>
+        </div>
+        <div class="card" data-title="Nalanda University" data-img="home1.png" data-desc="Nalanda University is one of the oldest universities in the world with rich heritage.">
+            <img src="home1.png" alt="">
+            <h3>Nalanda University</h3>
+        </div>
+        <div class="card" data-title="Patna Saheb" data-img="home4.png" data-desc="Patna Saheb is an important religious site and a cultural landmark of Bihar.">
+            <img src="home4.png" alt="">
+            <h3>Patna Saheb</h3>
+        </div>
+        <div class="card" data-title="Craved a Path by Deshrath Manjhi" data-img="home6.png" data-desc="The path carved by Deshrath Manjhi showcases incredible determination and effort.">
+            <img src="home6.png" alt="">
+            <h3>Craved a Path by Deshrath Manjhi</h3>
+        </div>
+    </div>
+</section>
+
+<!-- Modal for Place Details -->
+<div id="placeModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="modalTitle">Place Name</h2>
+    <img id="modalImage" src="" alt="" />
+    <p id="modalDescription">Description about this place will appear here.</p>
+  </div>
+</div>
+
+
+
+<!-- Packages Section -->
+<section class="packages" id="packages">
+    <h2>Our Travel Packages</h2>
+    <div class="package-cards">
+        <div class="package-card">
+            <img src="mauntain.png" alt="Adventure Tour">
+            <h3>Adventure Tour</h3>
+            <p>Explore mountains, rivers, and forests in Bihar. Perfect for thrill-seekers!</p>
+            <button>Book Now</button>
+        </div>
+        <div class="package-card">
+            <img src="culture.png" alt="Cultural Tour">
+            <h3>Cultural Tour</h3>
+            <p>Visit temples, historical sites, and museums. Experience the rich heritage.</p>
+            <button>Book Now</button>
+        </div>
+        <div class="package-card">
+            <img src="food.png" alt="Food & Heritage Tour">
+            <h3>Food & Heritage Tour</h3>
+            <p>Discover Bihar’s traditional cuisine and cultural heritage in one trip.</p>
+            <button>Book Now</button>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Contact Section -->
+    <!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Reach out for any inquiries or bookings.</p>
+    
+    <form class="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Youraj Travel. All Rights Reserved.</p>
+</footer>
+<script>
+const modal = document.getElementById('placeModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalImage = document.getElementById('modalImage');
+const modalDesc = document.getElementById('modalDescription');
+const closeBtn = document.querySelector('.close');
+
+const cards = document.querySelectorAll('.card');
+cards.forEach(card => {
+    card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title;
+        modalImage.src = card.dataset.img;
+        modalDesc.textContent = card.dataset.desc;
+        modal.style.display = "block";
+    });
+});
+
+// Close modal when clicking X
+closeBtn.addEventListener('click', () => {
+    modal.style.display = "none";
+});
+
+// Close modal when clicking outside content
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
